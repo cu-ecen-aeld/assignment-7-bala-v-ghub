@@ -9,9 +9,9 @@ else
   DEBFLAGS = -O2
 endif
 
-EXTRA_CFLAGS += $(DEBFLAGS)
+ccflags-y += $(DEBFLAGS)
 # for case RM_SIMPLE fall through
-EXTRA_CFLAGS += -I.. -Wno-implicit-fallthrough
+ccflags-y += -I.. -Wno-implicit-fallthrough
 
 ifneq ($(KERNELRELEASE),)
 # call from kernel build system
@@ -34,7 +34,7 @@ clean:
 	rm -rf *.o *~ core .depend .*.cmd *.ko *.mod.c .tmp_versions *.mod modules.order *.symvers
 
 depend .depend dep:
-	$(CC) $(EXTRA_CFLAGS) -M *.c > .depend
+	$(CC) $(ccflags-y) -M *.c > .depend
 
 
 ifeq (.depend,$(wildcard .depend))

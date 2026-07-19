@@ -10,7 +10,7 @@ else
 endif
 
 LDDINC=$(PWD)/../include
-EXTRA_CFLAGS += $(DEBFLAGS) -I$(LDDINC)
+ccflags-y += $(DEBFLAGS) -I$(LDDINC)
 
 TARGET = scullc
 
@@ -40,7 +40,7 @@ clean:
 
 
 depend .depend dep:
-	$(CC) $(EXTRA_CFLAGS) -M *.c > .depend
+	$(CC) $(ccflags-y) -M *.c > .depend
 
 ifeq (.depend,$(wildcard .depend))
 include .depend
