@@ -9,7 +9,7 @@ else
 endif
 
 LDDINCDIR=$(PWD)/../include
-EXTRA_CFLAGS  += $(DEBFLAGS) -I$(LDDINCDIR)
+ccflags-y  += $(DEBFLAGS) -I$(LDDINCDIR)
 
 ifneq ($(KERNELRELEASE),)
 # call from kernel build system
@@ -32,7 +32,7 @@ clean:
 	rm -rf *.o *.ko *~ core .depend *.mod.c .*.cmd .tmp_versions .*.o.d *.mod modules.order *.symvers
 
 depend .depend dep:
-	$(CC) $(EXTRA_CFLAGS) -M *.c > .depend
+	$(CC) $(ccflags-y) -M *.c > .depend
 
 
 ifeq (.depend,$(wildcard .depend))
